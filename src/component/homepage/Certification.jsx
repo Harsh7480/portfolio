@@ -1,4 +1,7 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
+import { Award } from "lucide-react";
 
 const Certifications = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -8,7 +11,7 @@ const Certifications = () => {
       title: "Fullstack Developer",
       issuer: "Promosys Technologies Pvt. Ltd.",
       logo: "/images/promosys.png",
-      date: "January 2022 - July 2022",
+      date: "Jan 2022 – Jul 2022",
       points: [
         "Completed Full Stack Web Development in PHP training from Promosys Academy.",
         "Gained hands-on experience through practical projects and real-world applications.",
@@ -18,7 +21,7 @@ const Certifications = () => {
       title: "Power BI Certification",
       issuer: "ICT Academy",
       logo: "/images/ict.jpg",
-      date: "June 2024 - July 2024",
+      date: "Jun 2024 – Jul 2024",
       points: [
         "Completed Soft Skills and Data Analytics in Power BI training program organized by ICT Academy.",
         "Enhanced analytical abilities and strengthened professional communication skills.",
@@ -28,17 +31,17 @@ const Certifications = () => {
       title: "MERN Stack Developer Certification",
       issuer: "IKIGAI School of AI",
       logo: "/images/ikigai.jpeg",
-      date: "July 2023 - August 2023",
+      date: "Jul 2023 – Aug 2023",
       points: [
         "Completed an 80-hour MERN Stack training program.",
-        "Gain hands-on experience in frontend and backend development.",
+        "Gained hands-on experience in frontend and backend development.",
       ],
     },
     {
       title: "C Programming",
-      issuer: "freeCodeCamp",
+      issuer: "Udemy",
       logo: "/images/udemy.png",
-      date: "Jan 2020 - Mar 2020",
+      date: "Jan 2020 – Mar 2020",
       points: [
         "Completed JavaScript Algorithms and Data Structures Certification.",
         "Built interactive web projects.",
@@ -48,80 +51,105 @@ const Certifications = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev === certifications.length - 1 ? 0 : prev + 1));
-    }, 3000);
+      setCurrentSlide((prev) =>
+        prev === certifications.length - 1 ? 0 : prev + 1
+      );
+    }, 3500);
     return () => clearInterval(interval);
-  }, []);
+  }, [certifications.length]);
 
   return (
-    <section className="pb-16">
-      <div className="max-w-6xl mx-auto px-4 text-center">
-        <div className="mb-6">
-          <span className="text-sm font-medium text-gray-500 tracking-wider bg-gray-100 dark:text-gray-200 dark:bg-gray-600 py-1 px-3 rounded-full">
-            Certifications
+    <section className="py-20">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="mb-12">
+          <span className="inline-block text-xs font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 rounded-full">
+            Credentials
           </span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            Certifications
+          </h2>
         </div>
-        <h2 className="text-lg text-gray-600 mb-12 dark:text-gray-300">
-          A quick summary of my most recent certification Cources
-        </h2>
 
         {/* Mobile Slider */}
-        <div className="md:hidden mt-12 max-w-6xl mx-auto relative overflow-hidden">
+        <div className="md:hidden overflow-hidden">
           <div
             className="flex transition-transform duration-500 ease-in-out"
             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
           >
             {certifications.map((cert, index) => (
-              <div key={index} className="w-full flex-shrink-0 px-4">
-                <div className="bg-gray-50 dark:bg-gray-800 shadow-md rounded-xl p-6 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
-                  <img
-                    src={cert.logo}
-                    alt={cert.issuer}
-                    className="w-16 h-16 object-contain mb-4 border-2 border-gray-300 bg-white"
-                  />
-                  <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
-                    {cert.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-300 mb-4">{cert.issuer}</p>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 italic">
-                    {cert.points.map((point, i) => (
-                      <span key={i} className="block">• {point}</span>
-                    ))}
-                  </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-300">{cert.date}</p>
-                </div>
+              <div key={index} className="w-full flex-shrink-0 px-1">
+                <CertificationCard cert={cert} />
               </div>
+            ))}
+          </div>
+
+          <div className="mt-5 flex justify-center gap-2">
+            {certifications.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Show certification slide ${index + 1}`}
+                onClick={() => setCurrentSlide(index)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  currentSlide === index
+                    ? "w-6 bg-zinc-900 dark:bg-white"
+                    : "w-2 bg-zinc-300 dark:bg-zinc-700"
+                }`}
+              />
             ))}
           </div>
         </div>
 
-        {/* Desktop / Responsive Grid */}
-        <div className="hidden md:grid mt-12 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        {/* Desktop 2x2 Grid */}
+        <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-5">
           {certifications.map((cert, index) => (
-            <div
-              key={index}
-              className="bg-gray-50 dark:bg-gray-800 shadow-md rounded-xl p-6 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300"
-            >
-              <img
-                src={cert.logo}
-                alt={cert.issuer}
-                className="w-16 h-16 object-contain mb-4 border-2 border-gray-300 bg-white"
-              />
-              <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
-                {cert.title}
-              </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-300 mb-4">{cert.issuer}</p>
-              <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 italic">
-                {cert.points.map((point, i) => (
-                  <span key={i} className="block">• {point}</span>
-                ))}
-              </p>
-              <p className="text-sm text-gray-500 dark:text-gray-300">{cert.date}</p>
-            </div>
+            <CertificationCard key={index} cert={cert} />
           ))}
         </div>
       </div>
     </section>
+  );
+};
+
+const CertificationCard = ({ cert }) => {
+  return (
+    <div className="rounded-2xl p-6 bg-white/85 dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors flex flex-col justify-between h-full">
+      <div>
+        <div className="flex items-start justify-between gap-4 mb-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center flex-shrink-0">
+              <img
+                src={cert.logo}
+                alt={cert.issuer}
+                className="w-7 h-7 object-contain"
+              />
+            </div>
+            <div>
+              <h3 className="text-base font-semibold text-zinc-950 dark:text-white leading-snug">
+                {cert.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+                {cert.issuer}
+              </p>
+            </div>
+          </div>
+
+          <Award className="w-4 h-4 text-zinc-400 flex-shrink-0 mt-1" />
+        </div>
+
+        <div className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm space-y-1.5 leading-relaxed mb-4">
+          {cert.points.map((point, i) => (
+            <p key={i}>• {point}</p>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <span className="inline-block px-2.5 py-1 text-xs font-mono rounded-lg bg-zinc-100 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 border border-zinc-200/60 dark:border-zinc-800">
+          {cert.date}
+        </span>
+      </div>
+    </div>
   );
 };
 

@@ -1,98 +1,103 @@
 import React from "react";
+import { Code2, Database, Sparkles, User } from "lucide-react";
+import { DotPattern } from "../backgrounds/ShadcnBackgrounds";
 
 const About = () => {
   return (
-    <section className="max-w-6xl mx-auto px-6 pb-16">
-      {/* About Me Badge - Centered */}
-      <div className="flex flex-col items-center justify-center mb-6">
-        <span className="text-sm font-medium text-gray-500 tracking-wider bg-gray-100 dark:text-gray-200 dark:bg-gray-600 py-1 px-3 rounded-full">
-          About me
-        </span>
-      </div>
-      <h2 className="text-lg text-gray-600 mb-12 dark:text-gray-300 text-center">
-        Curious about me? Here you have it:
-      </h2>
+    <section className="relative overflow-hidden py-20 border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <DotPattern />
 
-      {/* Flex Layout for Image + Content */}
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:max-w-[90%] lg:max-w-full mx-auto">
-        {/* Left Side - Image */}
-        <div className="relative w-full sm:w-3/4 md:w-[45%] flex justify-center md:justify-start">
-          {/* Shadow Layer */}
-          <div className="absolute -bottom-6 -left-6 w-64 sm:w-72 md:w-80 h-64 sm:h-96 md:h-[420px] bg-gray-200 dark:bg-gray-700 hidden lg:block rounded-xl"></div>
-
-          {/* Desktop / Laptop Image */}
-          <img
-            src="/images/my_image.jpg"
-            alt="About me"
-            className="relative w-64 sm:w-72 md:w-80 h-64 sm:h-96 md:h-[420px] object-cover shadow-lg hidden sm:block rounded-xl"
-          />
-
-          {/* Mobile / Tablet Image */}
-          <img
-            src="/images/my_image.jpg"
-            alt="About me mobile"
-            className="relative w-24 h-24 sm:w-32 sm:h-32 object-cover shadow-lg sm:hidden rounded-full border-black border-1 dark:border-white"
-          />
+      <div className="relative max-w-6xl mx-auto px-6">
+        {/* Header */}
+        <div className="mb-12">
+          <span className="inline-block text-xs font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 rounded-full">
+            About
+          </span>
+          <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            A bit about me
+          </h2>
         </div>
 
-        {/* Right Side - Content */}
-        <div className="md:w-[55%] w-full text-center md:text-left">
-          <div className="text-gray-600 dark:text-gray-300 space-y-2 leading-relaxed">
-            <p>
-              I’m a passionate{" "}
-              <a href="#" className="text-blue-600 hover:underline">
-                self-proclaimed designer
-              </a>{" "}
-              who specializes in full stack development (React.js & Node.js). I
-              am very enthusiastic about bringing the technical and visual
-              aspects of digital products to life. User experience, pixel
-              perfect design, and writing clear, readable, highly performant
-              code matters to me.
-            </p>
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          {/* Portrait Tile */}
+          <div className="lg:col-span-4 group rounded-2xl overflow-hidden bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 p-2.5 flex flex-col">
+            <div className="relative flex-1 min-h-[260px] sm:min-h-[380px] rounded-xl overflow-hidden">
+              <img
+                src="/images/unnamed1.jpg"
+                alt="Harsh Jaiswal"
+                className="w-full h-full object-cover hidden sm:block transition-transform duration-700 group-hover:scale-105"
+              />
+              <img
+                src="/images/my_image.jpg"
+                alt="Harsh Jaiswal"
+                className="w-full h-64 object-cover sm:hidden transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-zinc-950/90 via-zinc-950/40 to-transparent" />
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+                <p className="text-[11px] font-mono text-zinc-300">B.Tech CSE · 2025</p>
+                <p className="text-base font-semibold">Harsh Jaiswal</p>
+              </div>
+            </div>
+          </div>
 
-            <p>
-              I began my journey as a web developer in 2021, and since then, I’ve
-              continued to grow and evolve as a developer, taking on new
-              challenges and learning the latest technologies along the way. Now,
-              in my thirties, 4 years after starting my web development journey,
-              I’m building cutting-edge web applications using modern
-              technologies such as Next.js, TypeScript, JavaScript, ReactJS, TailwindCSS
-              and much more.
-            </p>
+          {/* Right Bento Stack */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Bio */}
+            <div className="sm:col-span-2 rounded-2xl bg-white/85 dark:bg-zinc-900/70 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 p-6 sm:p-7 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+              <div className="flex items-center gap-2.5 mb-3">
+                <User className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+                <h3 className="text-sm font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Background
+                </h3>
+              </div>
 
-            <p>
-              I am very much a progressive thinker and enjoy working on products
-              end to end, from ideation all the way to development.
-            </p>
+              <div className="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                <p>
+                  I’m <span className="font-semibold text-zinc-950 dark:text-white">Harsh Jaiswal</span>, a Software Developer focused on building clean, responsive, and reliable web applications.
+                </p>
+                <p>
+                  With hands-on experience in the <span className="font-medium text-zinc-900 dark:text-zinc-100">MERN stack</span> and <span className="font-medium text-zinc-900 dark:text-zinc-100">Next.js</span>, I’ve built projects including a College Recommendation Platform (Collegecue), a Hospital OPD Management System, and a Gemini Clone.
+                </p>
+                <p>
+                  I’ve also completed training in Data Analytics (Power BI) and Soft Skills, bridging engineering execution with clear communication.
+                </p>
+              </div>
+            </div>
 
-            <p>
-              When I’m not in full-on developer mode, you can find me hovering
-              around on LinkedIn, witnessing the journey of
-              early startups or enjoying some free time. You can follow me on{" "}
-              <a href="https://www.linkedin.com/in/harsh-jaiswal-294940202/" className="text-blue-600 hover:underline">
-                LinkedIn
-              </a>{" "}
-              where I share tech-related bites and build in public, or you can
-              follow me on{" "}
-              <a href="https://github.com/Harsh7480" className="text-blue-600 hover:underline">
-                GitHub
-              </a>
-              .
-            </p>
+            {/* Frontend Focus */}
+            <div className="rounded-2xl bg-white/85 dark:bg-zinc-900/70 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+              <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-900 dark:text-white mb-3">
+                <Code2 className="w-4 h-4" />
+              </div>
+              <h4 className="font-semibold text-zinc-950 dark:text-white text-sm mb-1.5">
+                Frontend Architecture
+              </h4>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Component-driven UIs with React, Next.js, TypeScript, and Tailwind CSS.
+              </p>
+            </div>
 
-            <p className="mt-4 font-medium">Finally, some quick bits about me:</p>
-            <ul className="list-disc pl-6 space-y-1 text-gray-700 dark:text-gray-200">
-              <li>B.Tech in Computer Science</li>
-              <li>Programmer</li>
-            </ul>
+            {/* Backend Focus */}
+            <div className="rounded-2xl bg-white/85 dark:bg-zinc-900/70 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
+              <div className="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-900 dark:text-white mb-3">
+                <Database className="w-4 h-4" />
+              </div>
+              <h4 className="font-semibold text-zinc-950 dark:text-white text-sm mb-1.5">
+                APIs &amp; Data
+              </h4>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                RESTful backends with Node.js, Express, MongoDB, SQL, and Power BI analytics.
+              </p>
+            </div>
 
-            <p className="mt-4">
-              One last thing, I’m available for freelance work, so feel free to
-              reach out and say hello! I promise I don’t bite{" "}
-              <span role="img" aria-label="smile">
-                😊
-              </span>
-            </p>
+            {/* Status Strip */}
+            <div className="sm:col-span-2 rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 px-5 py-3.5 flex items-center gap-3">
+              <Sparkles className="w-4 h-4 text-indigo-500 dark:text-cyan-400 flex-shrink-0" />
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
+                Currently working at <span className="font-medium text-zinc-900 dark:text-white">Mobrilz Pvt. Ltd.</span> and open to impactful collaborations.
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -1,151 +1,120 @@
 import React from "react";
-import { ExternalLink } from "lucide-react";
-import { Link } from "react-router";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { BackgroundBeams, DotPattern } from "../backgrounds/ShadcnBackgrounds";
 
 const projects = [
   {
-    title: "Digital Merketing Website",
-    description:
-      "Developed a digital Marketting website to showcase my full-stack web development skills, featuring responsive design, SEO Optimization and analytics tracking.",
-    image: "/images/dgm.png", // replace with your image
-    tech: ["HTML5", "CSS3", "Javascript", "MySQL", "PHP", "Git"],
-    link: "#",
-    reverse: false,
-  },
-  {
-    title: "Hospital OPD Website",
-    description:
-      " Designed and developed a comprehensive OPD (Outpatient Department) website, focusing on appointment scheduling, patient management, and seamless user experience.",
-    image: "/images/hospital.png", // replace with your image
-    tech: [
-      "React",
-      "Javascript",
-      "Mongo DB",
-      "Tailwindcss",
-      "Node.js",
-      "Express.js",
-      "Git",
-    ],
-    link: "#",
-    reverse: true,
-  },
-  {
-    title: "Power BI Dashboard",
-    description:
-      "Designed and developed an interactive Power BI dashboard to visualize and analyze data trends effectively. The dashboard includes slicers, filters,KPIs, charts, and custom visuals for real time insights.",
-    image: "/images/dashboard.png", // replace with your image
-    tech: ["Power BI", "Excel (For Data Preprocessing)", "DAX", "Power Query"],
-    link: "#",
-    reverse: false,
-  },
-  {
+    category: "AI & Full Stack",
     title: "Gemini Clone",
     description:
-      "  Built a Gemini clone using the MERN stack as part of my industrial training project, focusing on advanced AI-driven features and seamless user experience.",
-    image: "/images/Gemni.png", // replace with your image
-    tech: [
-      "Mongo DB",
-      "JavaScript",
-      "Express.js",
-      "React.js",
-      "Next.js",
-      "API Integration",
-      "Git",
-    ],
-    link: "#",
-    reverse: true,
+      "Built a Gemini clone using the MERN stack as part of industrial training, focusing on AI-driven chat capabilities and responsive UX.",
+    image: "/images/Gemni.png",
+    tech: ["MongoDB", "Express.js", "React.js", "Next.js", "API Integration"],
+    link: "/projects",
+  },
+  {
+    category: "MERN Healthcare",
+    title: "Hospital OPD Website",
+    description:
+      "Comprehensive OPD website focusing on appointment scheduling, patient management, and seamless user experience.",
+    image: "/images/hospital.png",
+    tech: ["React", "MongoDB", "Tailwind CSS", "Node.js", "Express.js"],
+    link: "/projects",
+  },
+  {
+    category: "Data Analytics",
+    title: "Power BI Dashboard",
+    description:
+      "Interactive Power BI dashboard visualizing data trends with slicers, KPIs, charts, and custom visuals for real-time insights.",
+    image: "/images/dashboard.png",
+    tech: ["Power BI", "Excel", "DAX", "Power Query"],
+    link: "/projects",
+  },
+  {
+    category: "Web Platform",
+    title: "Digital Marketing Website",
+    description:
+      "Responsive digital marketing platform featuring SEO optimization, service showcases, and analytics tracking.",
+    image: "/images/dgm.png",
+    tech: ["HTML5", "CSS3", "JavaScript", "MySQL", "PHP"],
+    link: "/projects",
   },
 ];
 
 const Work = () => {
   return (
-    <div className="pb-16 px-4">
-      <div className="max-w-5xl mx-auto text-center">
-        <span className="bg-gray-200 text-gray-700 dark:text-gray-200 dark:bg-gray-600 px-4 py-1 rounded-full text-sm font-medium">
-          Work
-        </span>
-        <h2 className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-          Some of the noteworthy projects I have built:
-        </h2>
-      </div>
+    <section className="relative overflow-hidden py-20 border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <DotPattern />
+      <BackgroundBeams />
 
-      <div className="mt-12 space-y-12 max-w-6xl mx-auto">
-        {projects.map((project, index) => (
-          <div
-            key={index}
-            className={`bg-white dark:bg-gray-800 rounded-lg shadow p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center ${
-              project.reverse ? "md:grid-flow-col-dense" : ""
-            }`}
+      <div className="relative max-w-6xl mx-auto px-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <span className="inline-block text-xs font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1 rounded-full">
+              Selected Work
+            </span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Featured Projects
+            </h2>
+          </div>
+
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
-            {/* Always show image first on mobile */}
-            <img
-              src={project.image}
-              alt={project.title}
-              className={`rounded-lg shadow-lg block md:hidden`}
-            />
+            All projects
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
 
-            {/* Original Image (non-reverse) for desktop */}
-            {!project.reverse && (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="rounded-lg shadow-lg hidden md:block"
-              />
-            )}
-
-            {/* Content */}
-            <div>
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-gray-100">
-                {project.title}
-              </h3>
-              <p className="mt-2 text-gray-600 dark:text-gray-300 text-sm">
-                {project.description}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.tech.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="bg-gray-100 dark:bg-gray-700 dark:text-gray-400 text-gray-700 text-xs px-3 py-1 rounded-full"
-                  >
-                    {tech}
-                  </span>
-                ))}
+        {/* Modern 2x2 Bento Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {projects.map((project, index) => (
+            <Link
+              key={index}
+              href={project.link}
+              className="group rounded-2xl bg-white/85 dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 flex flex-col"
+            >
+              <div className="relative h-52 overflow-hidden bg-zinc-100 dark:bg-zinc-950 border-b border-zinc-200/70 dark:border-zinc-800">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 dark:bg-zinc-950/85 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 text-[11px] font-mono text-zinc-700 dark:text-zinc-300">
+                  {project.category}
+                </span>
               </div>
 
-              {/* <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-300 text-sm font-medium"
-              >
-                <ExternalLink className="w-4 h-4 mr-1" />
-                Visit Project
-              </a> */}
-            </div>
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-zinc-950 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
+                    {project.title}
+                  </h3>
+                  <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 mt-1" />
+                </div>
 
-            {/* Original Image (reverse) for desktop */}
-            {project.reverse && (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="rounded-lg shadow-lg hidden md:block"
-              />
-            )}
-          </div>
-        ))}
-      </div>
+                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
+                  {project.description}
+                </p>
 
-      {/* Explore More Button */}
-      <div className="mt-12 text-center">
-        <Link
-          to="/projects" // replace with your page link
-          className="px-6 py-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 dark:from-gray-800 dark:via-gray-600 dark:to-gray-800 text-white rounded-full shadow hover:bg-gray-900 transition inline-block transition-transform duration-300 hover:scale-105"
-        >
-          Explore More Projects
-        </Link>
+                <div className="mt-auto pt-5 flex flex-wrap gap-1.5">
+                  {project.tech.map((tech, i) => (
+                    <span
+                      key={i}
+                      className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-800"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
