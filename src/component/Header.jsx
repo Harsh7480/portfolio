@@ -64,7 +64,7 @@ const Header = () => {
         </Link>
 
         {/* Center Nav Pills */}
-        <nav className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-zinc-900/90 border border-zinc-800">
+        <nav className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-zinc-100/90 border border-zinc-200 dark:bg-zinc-900/90 dark:border-zinc-800">
           {navLinks.map((link) => {
             const isActive =
               link.href === '/'
@@ -77,8 +77,8 @@ const Header = () => {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-zinc-800 text-white shadow-sm'
-                    : 'text-zinc-400 hover:text-zinc-100'
+                    ? 'bg-white text-zinc-950 shadow-sm dark:bg-zinc-800 dark:text-white'
+                    : 'text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
                 {link.label}
@@ -94,14 +94,14 @@ const Header = () => {
             download
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1.5 bg-white text-zinc-950 px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-zinc-200 transition-colors shadow-sm"
+            className="hidden md:inline-flex items-center gap-1.5 bg-indigo-600 text-white px-3.5 py-2 rounded-xl text-xs font-semibold hover:bg-indigo-500 transition-colors shadow-sm dark:bg-indigo-400 dark:text-zinc-950 dark:hover:bg-indigo-300"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Resume</span>
           </a>
 
           <button
-            className="lg:hidden p-2 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800"
+            className="lg:hidden p-2 rounded-xl bg-white/80 text-zinc-700 border border-zinc-200 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800"
             onClick={toggleMenu}
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
@@ -113,7 +113,7 @@ const Header = () => {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-zinc-800 shadow-xl px-4 py-4 space-y-1 text-sm font-medium animate-slide-down">
+        <div className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl bg-white/95 backdrop-blur-xl border border-zinc-200 shadow-xl shadow-zinc-900/10 px-4 py-4 space-y-1 text-sm font-medium animate-slide-down dark:bg-zinc-950/95 dark:border-zinc-800 dark:shadow-black/30">
           {navLinks.map((link) => {
             const isActive =
               link.href === '/'
@@ -125,8 +125,8 @@ const Header = () => {
                 href={link.href.startsWith('#') ? `/${link.href}` : link.href}
                 className={`block px-3 py-2.5 rounded-xl transition-colors ${
                   isActive
-                    ? 'bg-zinc-900 text-white'
-                    : 'text-zinc-400 hover:bg-zinc-900/70'
+                    ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-200'
+                    : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-900/70'
                 }`}
                 onClick={(e) => handleNavClick(e, link.href, true)}
               >
@@ -139,7 +139,7 @@ const Header = () => {
             download
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 flex items-center justify-center gap-2 bg-white text-zinc-950 px-4 py-2.5 rounded-xl font-semibold"
+            className="mt-2 flex items-center justify-center gap-2 bg-indigo-600 text-white px-4 py-2.5 rounded-xl font-semibold dark:bg-indigo-400 dark:text-zinc-950"
           >
             <Download className="w-4 h-4" />
             <span>Download Resume</span>

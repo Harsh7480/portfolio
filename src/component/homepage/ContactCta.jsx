@@ -118,7 +118,7 @@ const ContactCta = () => {
 
                 <p className="flex items-center gap-2">
                   <span className="text-emerald-400">$</span> ./get-in-touch.sh
-                  <span className="inline-block w-2 h-4 bg-indigo-400 animate-pulse motion-reduce:animate-none" />
+                  <span className="inline-block w-2 h-4 align-middle bg-indigo-400 animate-blink motion-reduce:animate-none" />
                 </p>
               </div>
             </div>

@@ -1,11 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { Briefcase } from "lucide-react";
 import { AnimatedGridPattern } from "../backgrounds/ShadcnBackgrounds";
-
-const STICKY_TOP = 112; // px from the top of the screen, should clear your fixed navbar
-const STICKY_STEP = 16; // px that each stacked card peeks out
 
 const experiences = [
     {
@@ -38,134 +35,119 @@ const experiences = [
 ];
 
 export default function Experience() {
-    const cardRefs = useRef([]);
-    const innerRefs = useRef([]);
-
-    // Scroll-stack effect: the card underneath scales down and darkens
-    // while the next card slides over it.
-    useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        let frame = 0;
-
-        const update = () => {
-            frame = 0;
-            innerRefs.current.forEach((inner, i) => {
-                const next = cardRefs.current[i + 1];
-                if (!inner || !next) return;
-
-                const nextStickyTop = STICKY_TOP + (i + 1) * STICKY_STEP;
-                const distance = next.getBoundingClientRect().top - nextStickyTop;
-                const progress = 1 - Math.min(Math.max(distance / inner.offsetHeight, 0), 1);
-
-                inner.style.transform = `scale(${1 - progress * 0.05})`;
-                inner.style.filter = `brightness(${1 - progress * 0.12})`;
-            });
-        };
-
-        const onScroll = () => {
-            if (!frame) frame = requestAnimationFrame(update);
-        };
-
-        update();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-
-        return () => {
-            window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", onScroll);
-            if (frame) cancelAnimationFrame(frame);
-        };
-    }, []);
-
     return (
-        // overflow-clip (not overflow-hidden) so position: sticky keeps working
-        <section id="experience" className="relative overflow-clip py-20 border-b border-zinc-200/70 dark:border-zinc-800/70">
-            <AnimatedGridPattern />
+        <section
+            id="experience"
+            className="relative isolate py-20 border-b border-zinc-200/70 dark:border-zinc-800/70"
+        >
+            <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
+                <AnimatedGridPattern />
+            </div>
 
-            <div className="relative max-w-6xl mx-auto px-6">
-                <div className="mb-12">
-                    <span className="inline-block text-sm font-mono text-indigo-600 dark:text-indigo-400">
-                        {"// experience"}
-                    </span>
-                    <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
-                        Where I’ve Worked
-                    </h2>
+            <div className="relative mx-auto max-w-6xl px-6">
+                <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <span className="inline-block text-sm font-mono text-indigo-600 dark:text-indigo-400">
+                            {"// career_log"}
+                        </span>
+                        <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                            Where I’ve Worked<span className="text-indigo-600 dark:text-indigo-400">.</span>
+                        </h2>
+                    </div>
+
+                    <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
+                        <span>03 entries</span>
+                        <span className="h-px w-12 bg-zinc-300 dark:bg-zinc-800" />
+                        <span className="hidden sm:inline">most recent first</span>
+                    </div>
                 </div>
 
-                {/* Stacking timeline */}
-                <div className="relative pl-7 sm:pl-10">
-                    <div
-                        aria-hidden="true"
-                        className="absolute left-2.5 sm:left-4 top-3 bottom-3 w-px bg-zinc-200 dark:bg-zinc-800"
-                    />
-
+                <div className="flex flex-col gap-6">
                     {experiences.map((exp, index) => (
-                        <div
-                            key={index}
-                            ref={(el) => (cardRefs.current[index] = el)}
-                            className="sticky group pb-6 sm:pb-8"
-                            style={{ top: STICKY_TOP + index * STICKY_STEP }}
+                        <article
+                            key={`${exp.role}-${exp.company}`}
+                            className="group relative overflow-hidden rounded-[28px] border border-zinc-200/80 bg-white shadow-sm transition-[border-color,box-shadow] duration-300 hover:border-indigo-300 hover:shadow-[0_24px_60px_-32px_rgba(79,70,229,0.45)] dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-500/40 dark:hover:shadow-[0_24px_60px_-32px_rgba(0,0,0,0.9)]"
                         >
-                            <div className="absolute -left-7 sm:-left-10 top-6 flex items-center justify-center w-5 h-5 sm:w-8 sm:h-8">
-                                {exp.current ? (
-                                    <span className="relative flex h-3 w-3">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                        <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 ring-4 ring-white dark:ring-zinc-950"></span>
-                                    </span>
-                                ) : (
-                                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-white dark:ring-zinc-950 group-hover:bg-zinc-900 dark:group-hover:bg-white transition-colors"></span>
-                                )}
-                            </div>
-
-                            {/* Opaque background so stacked cards don't show through each other */}
                             <div
-                                ref={(el) => (innerRefs.current[index] = el)}
-                                className="origin-top will-change-transform rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 p-5 sm:p-6 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-200"
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgba(99,102,241,0.1),transparent_38%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                            />
+                            <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute right-6 top-3 hidden font-mono text-5xl font-semibold text-zinc-100 dark:text-white/[0.04] sm:block"
                             >
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-                                    <div className="flex items-center gap-3.5">
-                                        <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-800 dark:text-zinc-200 flex-shrink-0">
-                                            <Briefcase className="w-4 h-4" />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white">
-                                                {exp.role}
-                                            </h3>
-                                            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-                                                {exp.company}
-                                            </p>
-                                        </div>
-                                    </div>
+                                0{index + 1}
+                            </span>
 
-                                    <div className="flex items-center gap-2 self-start sm:self-center">
-                                        {exp.current && (
-                                            <span className="px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                                                Current
-                                            </span>
-                                        )}
-                                        <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-2.5 py-1 rounded-lg border border-zinc-200/70 dark:border-zinc-800">
-                                            {exp.duration}
+                            <div className="relative flex flex-col sm:flex-row">
+                                <div className="flex shrink-0 flex-row items-center justify-between gap-3 border-b border-zinc-200/70 bg-zinc-50/80 px-5 py-3 sm:w-28 sm:flex-col sm:items-start sm:justify-center sm:border-b-0 sm:border-r dark:border-zinc-800 dark:bg-zinc-950/40 sm:py-6">
+                                    <div>
+                                        <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                                            Exp
                                         </span>
+                                        <span className="mt-1 block text-sm font-semibold text-zinc-700 dark:text-zinc-200">
+                                            0{index + 1}
+                                        </span>
+                                    </div>
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-indigo-200/70 bg-indigo-50 text-indigo-600 dark:border-indigo-400/20 dark:bg-indigo-500/10 dark:text-indigo-300">
+                                        <Briefcase className="h-4 w-4" />
                                     </div>
                                 </div>
 
-                                <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-4">
-                                    {exp.description}
-                                </p>
-
-                                <div className="flex flex-wrap gap-1.5">
-                                    {exp.tech.map((tech, i) => (
-                                        <span
-                                            key={i}
-                                            className="px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-800"
-                                        >
-                                            {tech}
+                                <div className="min-w-0 flex-1 p-5 sm:p-6">
+                                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            {exp.current && (
+                                                <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/20 bg-indigo-50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-indigo-700 dark:border-indigo-400/20 dark:bg-indigo-500/10 dark:text-indigo-200">
+                                                    <span className="relative flex h-1.5 w-1.5">
+                                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
+                                                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                                                    </span>
+                                                    Current
+                                                </span>
+                                            )}
+                                            <span className="rounded-lg border border-zinc-200/70 bg-zinc-100 px-2.5 py-1 font-mono text-[11px] text-zinc-600 dark:border-zinc-800 dark:bg-zinc-800/80 dark:text-zinc-300">
+                                                {exp.duration}
+                                            </span>
+                                        </div>
+                                        <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400 sm:block">
+                                            role / {index + 1}
                                         </span>
-                                    ))}
+                                    </div>
+
+                                    <h3 className="relative mt-4 text-xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-2xl">
+                                        {exp.role}
+                                    </h3>
+                                    <p className="relative mt-1 flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                                        <span className="h-1 w-1 rounded-full bg-indigo-500 dark:bg-indigo-400" />
+                                        {exp.company}
+                                    </p>
+
+                                    <div className="relative mt-5 flex gap-3 rounded-2xl border border-zinc-200/70 bg-zinc-50/70 p-4 dark:border-white/5 dark:bg-white/[0.02]">
+                                        <span className="mt-0.5 font-mono text-xs text-indigo-600 dark:text-indigo-400">
+                                            &gt;
+                                        </span>
+                                        <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-300">
+                                            {exp.description}
+                                        </p>
+                                    </div>
+
+                                    <div className="relative mt-5 flex flex-wrap items-center gap-2 border-t border-zinc-200/70 pt-4 dark:border-zinc-800">
+                                        <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+                                            Stack
+                                        </span>
+                                        {exp.tech.map((tech, i) => (
+                                            <span
+                                                key={i}
+                                                className="rounded-lg border border-indigo-100 bg-indigo-50/70 px-2 py-1 font-mono text-[10px] text-indigo-700 dark:border-indigo-400/15 dark:bg-indigo-500/10 dark:text-indigo-200"
+                                            >
+                                                {tech}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     ))}
                 </div>
             </div>
