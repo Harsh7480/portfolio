@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BackgroundBeams, DotPattern } from "../backgrounds/ShadcnBackgrounds";
+import ChromaGrid from "../ui/ChromaGrid";
 
 const projects = [
   {
@@ -12,6 +13,7 @@ const projects = [
     image: "/images/Gemni.png",
     tech: ["MongoDB", "Express.js", "React.js", "Next.js", "API Integration"],
     link: "/projects",
+    accent: "#6366f1",
   },
   {
     category: "MERN Healthcare",
@@ -21,6 +23,7 @@ const projects = [
     image: "/images/hospital.png",
     tech: ["React", "MongoDB", "Tailwind CSS", "Node.js", "Express.js"],
     link: "/projects",
+    accent: "#06b6d4",
   },
   {
     category: "Data Analytics",
@@ -30,6 +33,7 @@ const projects = [
     image: "/images/dashboard.png",
     tech: ["Power BI", "Excel", "DAX", "Power Query"],
     link: "/projects",
+    accent: "#a78bfa",
   },
   {
     category: "Web Platform",
@@ -39,6 +43,7 @@ const projects = [
     image: "/images/dgm.png",
     tech: ["HTML5", "CSS3", "JavaScript", "MySQL", "PHP"],
     link: "/projects",
+    accent: "#22d3ee",
   },
 ];
 
@@ -68,51 +73,32 @@ const Work = () => {
           </Link>
         </div>
 
-        {/* Modern 2x2 Bento Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {projects.map((project, index) => (
-            <Link
-              key={index}
-              href={project.link}
-              className="group rounded-2xl bg-white/85 dark:bg-zinc-900/75 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 overflow-hidden hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 flex flex-col"
-            >
-              <div className="relative h-52 overflow-hidden bg-zinc-100 dark:bg-zinc-950 border-b border-zinc-200/70 dark:border-zinc-800">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 dark:bg-zinc-950/85 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 text-[11px] font-mono text-zinc-700 dark:text-zinc-300">
-                  {project.category}
-                </span>
-              </div>
-
-              <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-semibold text-zinc-950 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 mt-1" />
-                </div>
-
-                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
-                  {project.description}
-                </p>
-
-                <div className="mt-auto pt-5 flex flex-wrap gap-1.5">
-                  {project.tech.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-800"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <ChromaGrid
+          items={projects.map((project) => ({
+            image: project.image,
+            title: project.title,
+            subtitle: project.category,
+            description: project.description,
+            tags: project.tech,
+            url: project.link,
+            accent: project.accent,
+          }))}
+          columns={2}
+          minCardWidth={280}
+          gap={20}
+          radius={320}
+          softness={0.55}
+          damping={0.45}
+          fadeOut={0.6}
+          grayscale={1}
+          dim={0.12}
+          glow={0.55}
+          borderGlow={1}
+          reveal="spotlight"
+          aspectRatio="16 / 10"
+          cardRadius={20}
+          showInfo
+        />
       </div>
     </section>
   );

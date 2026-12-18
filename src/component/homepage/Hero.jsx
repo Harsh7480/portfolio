@@ -3,15 +3,33 @@ import Link from "next/link";
 import { MapPin, Github, Linkedin, Mail, ArrowUpRight, Terminal } from "lucide-react";
 import { AnimatedGridPattern, Spotlight } from "../backgrounds/ShadcnBackgrounds";
 
+// TODO: replace the placeholders with your real numbers / project
+const stats = [
+  { value: "5+", label: "Projects shipped" },
+  { value: "1+ yrs", label: "Hands-on experience" },
+  { value: "B.Tech", label: "CSE, 2025" },
+];
+
+const techs = ["Next.js", "React", "Node.js", "MongoDB", "Tailwind CSS", "Chakra UI", "Power BI"];
+
+const currentProject = { name: "[YOUR CURRENT PROJECT]", href: "/projects" };
+
+const chip =
+  "px-3.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/70 text-xs font-mono text-zinc-700 dark:text-zinc-300 whitespace-nowrap";
+
+const socialBtn =
+  "p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors";
+
 const Hero = () => {
   return (
     <section className="relative overflow-hidden pt-28 sm:pt-32 md:pt-36 pb-20 border-b border-zinc-200/70 dark:border-zinc-800/70">
       <Spotlight />
       <AnimatedGridPattern />
 
-      <div className="relative max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Left Editorial Column */}
+      <div className="relative max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        {/* ───────────── Left Column ───────────── */}
         <div className="lg:col-span-7 text-center lg:text-left animate-slide-left">
+          {/* Status chips */}
           <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-medium">
               <span className="relative flex h-2 w-2">
@@ -21,32 +39,46 @@ const Hero = () => {
               Available for work
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs font-mono">
+            {/* <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs font-mono">
               <MapPin className="w-3 h-3" />
               Noida, India
-            </span>
+            </span> */}
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
-            Harsh Jaiswal{" "}
-            <span className="animate-wave text-3xl sm:text-4xl lg:text-5xl">👋</span>
-            <span className="block mt-2 text-2xl sm:text-3xl lg:text-4xl font-semibold bg-gradient-to-r from-zinc-700 via-indigo-600 to-cyan-500 dark:from-zinc-200 dark:via-indigo-400 dark:to-cyan-400 bg-clip-text text-transparent animate-gradient-text">
-              Full Stack Developer
-            </span>
+          {/* Eyebrow + headline */}
+          <p className="font-mono text-sm text-indigo-600 dark:text-indigo-400 mb-3">
+            &lt;hello_world /&gt; I&apos;m Harsh Jaiswal{" "}
+            <span className="inline-block animate-wave">👋</span>
+          </p>
+
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
+            I build fast, accessible &amp;{" "}
+            <span className="text-indigo-600 dark:text-indigo-400 underline decoration-4 decoration-indigo-500/50 underline-offset-8">
+              scalable
+            </span>{" "}
+            web products.
           </h1>
 
+          {/* Terminal-style role */}
+          <div className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 font-mono text-base sm:text-lg">
+            <span className="text-zinc-400 dark:text-zinc-500">$</span>
+            <span className="text-zinc-900 dark:text-zinc-100">Full Stack Developer</span>
+            <span className="w-2.5 h-5 bg-indigo-500 animate-blink motion-reduce:animate-none" />
+          </div>
+
           <p className="mt-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            I design and engineer fast, accessible, and scalable web applications with{" "}
+            Software Developer at Mobrilz crafting production-ready apps with{" "}
             <span className="text-zinc-900 dark:text-zinc-100 font-medium">Next.js</span>,{" "}
-            <span className="text-zinc-900 dark:text-zinc-100 font-medium">React</span>, and the{" "}
-            <span className="text-zinc-900 dark:text-zinc-100 font-medium">MERN stack</span>.
+            <span className="text-zinc-900 dark:text-zinc-100 font-medium">React</span> and the{" "}
+            <span className="text-zinc-900 dark:text-zinc-100 font-medium">MERN stack</span>, from
+            clean UI to solid APIs.
           </p>
 
           {/* Action Bar */}
           <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 text-sm font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all shadow-sm"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white dark:bg-indigo-400 dark:text-zinc-950 text-sm font-semibold hover:bg-indigo-500 dark:hover:bg-indigo-300 transition-all shadow-sm"
             >
               View Projects
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -60,76 +92,80 @@ const Hero = () => {
             </Link>
 
             <div className="flex items-center gap-1.5 sm:ml-2">
-              <a
-                href="https://github.com/Harsh7480"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-              >
+              <a href="https://github.com/Harsh7480" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={socialBtn}>
                 <Github className="w-4 h-4" />
               </a>
-              <a
-                href="https://www.linkedin.com/in/harsh-jaiswal-294940202/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-              >
+              <a href="https://www.linkedin.com/in/harsh-jaiswal-294940202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialBtn}>
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a
-                href="mailto:jaiswalharsh351@gmail.com"
-                aria-label="Email"
-                className="p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
-              >
+              <a href="mailto:jaiswalharsh351@gmail.com" aria-label="Email" className={socialBtn}>
                 <Mail className="w-4 h-4" />
               </a>
             </div>
           </div>
+
+          {/* Stats strip */}
+          {/* <div className="mt-10 grid grid-cols-3 max-w-xl mx-auto lg:mx-0 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white/60 dark:bg-zinc-900/50 divide-x divide-zinc-200 dark:divide-zinc-800">
+            {stats.map((s) => (
+              <div key={s.label} className="px-4 py-3.5 text-left">
+                <p className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">{s.value}</p>
+                <p className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">{s.label}</p>
+              </div>
+            ))}
+          </div> */}
+
+          {/* Tech marquee */}
+          <div className="mt-6 max-w-xl mx-auto lg:mx-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+            <div className="flex w-max gap-3 animate-marquee motion-reduce:animate-none">
+              {[...techs, ...techs].map((t, i) => (
+                <span key={`${t}-${i}`} className={chip}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Right Bento Developer Cluster */}
+        {/* ───────────── Right Column ───────────── */}
         <div className="lg:col-span-5 animate-slide-right">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 max-w-md mx-auto lg:max-w-none">
-            {/* Portrait Bento Tile */}
-            <div className="group rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 p-3 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all">
-              <div className="flex items-center gap-4">
-                <div className="relative w-24 h-32 sm:w-28 sm:h-36 rounded-xl overflow-hidden flex-shrink-0 border border-zinc-200 dark:border-zinc-800">
-                  <img
-                    src="/images/hero-profile.jpg"
-                    alt="Harsh Jaiswal"
-                    className="w-full h-full object-cover object-[50%_75%] transition-transform duration-500 group-hover:scale-105"
-                  />
+          <div className="flex flex-col gap-3.5 max-w-md mx-auto lg:max-w-none">
+            {/* Profile card */}
+            <div className="group rounded-3xl bg-zinc-50/90 dark:bg-zinc-900/80 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800 p-4 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all">
+              <div className="flex items-center gap-5">
+                <div className="relative flex-shrink-0">
+                  <div className="p-1 rounded-[1.4rem] border-2 border-indigo-500/70">
+                    <div className="relative w-24 h-32 sm:w-28 sm:h-36 rounded-2xl overflow-hidden">
+                      <img
+                        src="/images/hero-profile.jpg"
+                        alt="Harsh Jaiswal"
+                        className="w-full h-full object-cover object-[50%_75%] transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                  <span className="absolute -right-3 bottom-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[10px] font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    Open to work
+                  </span>
                 </div>
+
                 <div className="min-w-0">
-                  <p className="text-xs font-mono text-indigo-600 dark:text-cyan-400">
-                    @harsh7480
-                  </p>
-                  <p className="text-base font-bold text-zinc-900 dark:text-white truncate">
-                    Harsh Jaiswal
-                  </p>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
-                    Software Developer @ Mobrilz
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    <span className="px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono text-zinc-700 dark:text-zinc-300">
-                      Next.js
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono text-zinc-700 dark:text-zinc-300">
-                      MERN
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono text-zinc-700 dark:text-zinc-300">
-                      Power BI
-                    </span>
+                  <p className="text-xs font-mono text-indigo-600 dark:text-cyan-400">@harsh7480</p>
+                  <p className="text-xl font-bold text-zinc-900 dark:text-white truncate">Harsh Jaiswal</p>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">Software Developer @ Mobrilz</p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {["Next.js", "MERN", "Power BI"].map((t) => (
+                      <span key={t} className="px-2 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono text-zinc-700 dark:text-zinc-300">
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Code Profile Bento Card */}
-            <div className="rounded-2xl bg-zinc-950 dark:bg-zinc-900/90 border border-zinc-800 p-4 shadow-lg text-left font-mono text-xs overflow-hidden">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+            {/* Code card (editor window) */}
+            <div className="rounded-3xl bg-zinc-950 dark:bg-zinc-900/90 border border-zinc-800 shadow-lg text-left font-mono text-xs overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-3 border-b border-zinc-800 bg-zinc-900/60">
                 <div className="flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
@@ -141,31 +177,66 @@ const Hero = () => {
                 </span>
               </div>
 
-              <div className="space-y-1 leading-relaxed text-zinc-300">
-                <p>
-                  <span className="text-indigo-400">const</span>{" "}
-                  <span className="text-cyan-300">developer</span>{" "}
-                  <span className="text-zinc-500">=</span> {"{"}
-                </p>
-                <p className="pl-4">
-                  <span className="text-zinc-400">role:</span>{" "}
-                  <span className="text-emerald-400">&quot;Full Stack Developer&quot;</span>,
-                </p>
-                <p className="pl-4">
-                  <span className="text-zinc-400">stack:</span>{" "}
-                  <span className="text-amber-300">[&quot;Next.js&quot;, &quot;React&quot;, &quot;Node&quot;, &quot;MongoDB&quot;]</span>,
-                </p>
-                <p className="pl-4">
-                  <span className="text-zinc-400">education:</span>{" "}
-                  <span className="text-emerald-400">&quot;B.Tech CSE (2025)&quot;</span>,
-                </p>
-                <p className="pl-4">
-                  <span className="text-zinc-400">available:</span>{" "}
-                  <span className="text-cyan-400">true</span>,
-                </p>
-                <p>{"};"}</p>
+              <div className="flex gap-4 px-5 py-4 leading-7 text-zinc-300">
+                <div aria-hidden="true" className="select-none text-right text-zinc-600">
+                  {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                    <p key={n}>{n}</p>
+                  ))}
+                </div>
+                <div className="min-w-0 break-words">
+                  <p>
+                    <span className="text-violet-400">const</span>{" "}
+                    <span className="text-cyan-300">developer</span>{" "}
+                    <span className="text-zinc-500">=</span> {"{"}
+                  </p>
+                  <p className="pl-4">
+                    <span className="text-zinc-400">role:</span>{" "}
+                    <span className="text-emerald-400">&quot;Full Stack Developer&quot;</span>,
+                  </p>
+                  <p className="pl-4">
+                    <span className="text-zinc-400">stack:</span>{" "}
+                    <span className="text-amber-300">[&quot;Next.js&quot;, &quot;React&quot;, &quot;Node&quot;, &quot;MongoDB&quot;]</span>,
+                  </p>
+                  <p className="pl-4">
+                    <span className="text-zinc-400">education:</span>{" "}
+                    <span className="text-emerald-400">&quot;B.Tech CSE (2025)&quot;</span>,
+                  </p>
+                  <p className="pl-4">
+                    <span className="text-zinc-400">available:</span>{" "}
+                    <span className="text-cyan-400">true</span>,
+                  </p>
+                  <p>{"};"}</p>
+                  <p className="text-zinc-500">
+                    {"// let's build something great"}
+                    <span className="inline-block w-2 h-4 ml-1 align-middle bg-indigo-400 animate-blink motion-reduce:animate-none" />
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between px-5 py-2.5 border-t border-zinc-800 bg-zinc-900/60 text-[11px] text-zinc-400">
+                <span>TypeScript</span>
+                {/* <span>Noida, IN</span> */}
+                <span className="text-emerald-400">● ready</span>
               </div>
             </div>
+
+            {/* Currently building */}
+            {/* <Link
+              href={currentProject.href}
+              className="group flex items-center justify-between rounded-2xl bg-zinc-50/90 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 px-5 py-4 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors"
+            >
+              <div>
+                <p className="text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                  Currently building
+                </p>
+                <p className="mt-1 text-base font-semibold text-zinc-900 dark:text-white">
+                  {currentProject.name}
+                </p>
+              </div>
+              <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600 text-white dark:bg-indigo-400 dark:text-zinc-950 transition-transform group-hover:scale-105">
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </Link> */}
           </div>
         </div>
       </div>

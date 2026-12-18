@@ -90,7 +90,7 @@ const Header = () => {
         {/* Right Controls */}
         <div className="flex items-center gap-2">
           <a
-            href="/Harsh Jaiswal.pdf"
+            href="/Harsh_Jaiswal.pdf"
             download
             target="_blank"
             rel="noopener noreferrer"
@@ -135,7 +135,7 @@ const Header = () => {
             );
           })}
           <a
-            href="/My_Resume.pdf"
+            href="/Harsh_Jaiswal.pdf"
             download
             target="_blank"
             rel="noopener noreferrer"

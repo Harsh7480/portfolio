@@ -27,7 +27,7 @@ function Footer() {
                         Contact
                     </Link>
                     <a
-                        href="/Harsh Jaiswal.pdf"
+                        href="/Harsh_Jaiswal.pdf"
                         download
                         target="_blank"
                         rel="noopener noreferrer"

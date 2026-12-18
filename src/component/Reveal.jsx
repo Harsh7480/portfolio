@@ -29,6 +29,14 @@ export default function Reveal({ children, className = "", delay = 0 }) {
           if (entry.isIntersecting) {
             el.style.opacity = "1";
             el.style.transform = "translateY(0)";
+            const clear = () => {
+              el.style.transition = "";
+              el.style.transform = "";
+              el.style.opacity = "";
+              el.removeEventListener("transitionend", clear);
+            };
+            el.addEventListener("transitionend", clear);
+            window.setTimeout(clear, 800 + delay);
             observer.disconnect();
           }
         }

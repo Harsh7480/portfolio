@@ -87,9 +87,6 @@ function ProjectHero() {
 
       <main className="relative pt-32 pb-24 max-w-6xl mx-auto px-6">
         <div className="mb-12 animate-slide-up">
-          <span className="inline-block text-xs font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 py-1 px-3 rounded-full">
-            Archive
-          </span>
           <div className="mt-4 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-950 dark:text-white">

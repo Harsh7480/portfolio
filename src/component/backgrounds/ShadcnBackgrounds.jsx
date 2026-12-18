@@ -1,4 +1,6 @@
-import { useId } from "react";
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
 
 const GRID_CELLS = [
   { x: 2, y: 1, delay: "0s" },
@@ -15,14 +17,71 @@ const GRID_CELLS = [
   { x: 22, y: 5, delay: "1.3s" },
 ];
 
+const CELL_SIZE = 44;
+const HOVER_RADIUS = 2.4;
+
 export function AnimatedGridPattern({ className = "" }) {
   const uid = useId().replace(/:/g, "");
   const patternId = `shadcn-grid-${uid}`;
   const maskId = `shadcn-grid-mask-${uid}`;
   const gradId = `shadcn-grid-grad-${uid}`;
+  const ref = useRef(null);
+  const [hover, setHover] = useState({ col: -999, row: -999, active: false, px: 0, py: 0 });
+
+  useEffect(() => {
+    const handleMove = (e) => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const inside = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
+      if (!inside) {
+        setHover((prev) => (prev.active ? { col: -999, row: -999, active: false, px: 0, py: 0 } : prev));
+        return;
+      }
+      const col = Math.floor(x / CELL_SIZE);
+      const row = Math.floor(y / CELL_SIZE);
+      setHover((prev) => {
+        if (prev.active && prev.col === col && prev.row === row) return prev;
+        return { col, row, active: true, px: x, py: y };
+      });
+    };
+
+    const handleLeave = () => {
+      setHover((prev) => (prev.active ? { col: -999, row: -999, active: false, px: 0, py: 0 } : prev));
+    };
+
+    window.addEventListener("pointermove", handleMove, { passive: true });
+    window.addEventListener("blur", handleLeave);
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("blur", handleLeave);
+    };
+  }, []);
+
+  const hoverCells = [];
+  if (hover.active) {
+    const range = 3;
+    for (let dy = -range; dy <= range; dy++) {
+      for (let dx = -range; dx <= range; dx++) {
+        const col = hover.col + dx;
+        const row = hover.row + dy;
+        if (col < 0 || row < 0) continue;
+        const cx = col * CELL_SIZE + CELL_SIZE / 2;
+        const cy = row * CELL_SIZE + CELL_SIZE / 2;
+        const dist = Math.hypot(cx - hover.px, cy - hover.py) / CELL_SIZE;
+        if (dist <= HOVER_RADIUS) {
+          const intensity = 1 - dist / HOVER_RADIUS;
+          hoverCells.push({ col, row, intensity });
+        }
+      }
+    }
+  }
 
   return (
     <svg
+      ref={ref}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 h-full w-full fill-zinc-400/20 stroke-zinc-400/25 dark:fill-zinc-600/20 dark:stroke-zinc-800/70 ${className}`}
     >
@@ -47,6 +106,18 @@ export function AnimatedGridPattern({ className = "" }) {
 
       <g mask={`url(#${maskId})`}>
         <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+        {hoverCells.map((cell) => (
+          <rect
+            key={`h-${cell.col}-${cell.row}`}
+            width="43"
+            height="43"
+            x={cell.col * CELL_SIZE + 1}
+            y={cell.row * CELL_SIZE + 1}
+            strokeWidth="0"
+            className="fill-indigo-500 dark:fill-cyan-400"
+            style={{ opacity: 0.06 + cell.intensity * 0.22, transition: "opacity 120ms ease-out" }}
+          />
+        ))}
         {GRID_CELLS.map((cell, idx) => (
           <rect
             key={idx}

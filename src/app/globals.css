@@ -2,6 +2,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-blink: blink 1s steps(2) infinite;
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+}
+
 html {
   scroll-behavior: smooth;
 }

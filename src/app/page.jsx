@@ -58,9 +58,6 @@ export default function HomePage() {
 
               <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
                 <div className="text-center md:text-left max-w-xl">
-                  <span className="inline-block text-xs font-mono uppercase tracking-widest text-zinc-600 dark:text-zinc-400 bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 px-3 py-1 rounded-full mb-4">
-                    Available for opportunities
-                  </span>
                   <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">
                     Let’s build something meaningful together.
                   </h2>
