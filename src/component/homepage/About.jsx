@@ -80,13 +80,13 @@ const About = () => {
           {/* ───────── Left: Resume card ───────── */}
           <TiltCard className="lg:col-span-5">
             <div className="relative h-full rounded-3xl bg-zinc-50/90 dark:bg-zinc-900/70 border border-zinc-200/80 dark:border-zinc-800 p-4 sm:p-5 flex flex-col gap-4">
-              {/* <span className="absolute -top-3 right-5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+              <span className="absolute -top-3 right-5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                 </span>
                 Open to work
-              </span> */}
+              </span>
 
               {/* File bar */}
               <div className="flex items-center justify-between">

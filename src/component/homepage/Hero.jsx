@@ -142,10 +142,6 @@ const Hero = () => {
                       />
                     </div>
                   </div>
-                  <span className="absolute -right-3 bottom-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[10px] font-semibold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                    Open to work
-                  </span>
                 </div>
 
                 <div className="min-w-0">
