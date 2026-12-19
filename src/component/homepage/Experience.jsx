@@ -15,18 +15,9 @@ const experiences = [
         tech: ["HTML", "CSS", "JavaScript", "MERN Stack", "MySQL", "Next.js", "Git", "PM2", "Nginx"],
     },
     {
-        role: "Full Stack Intern",
-        company: "JS Technova",
-        duration: "Dec 2024 – May 2025",
-        current: false,
-        description:
-            "Completed full stack development internship. Built multiple mini projects and learned frontend and backend technologies with real-world use cases.",
-        tech: ["HTML", "CSS", "JavaScript", "React", "Git", "MERN Stack"],
-    },
-    {
         role: "Software Developer Intern",
         company: "Mobrilz Pvt. Ltd. (Onsite)",
-        duration: "Jul 2024 – Oct 2024",
+        duration: "Jul 2025 – Oct 2025",
         current: false,
         description:
             "Worked on building and enhancing client-focused web applications. Collaborated with developers, fixed bugs, and implemented new UI features using modern web technologies.",

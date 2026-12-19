@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MapPin, Github, Linkedin, Mail, ArrowUpRight, Terminal } from "lucide-react";
 import { AnimatedGridPattern, Spotlight } from "../backgrounds/ShadcnBackgrounds";
@@ -11,6 +13,7 @@ const stats = [
 ];
 
 const techs = ["Next.js", "React", "Node.js", "MongoDB", "Tailwind CSS", "Chakra UI", "Power BI"];
+const roles = ["Full-Stack Developer", "Software developer"];
 
 const currentProject = { name: "[YOUR CURRENT PROJECT]", href: "/projects" };
 
@@ -21,6 +24,35 @@ const socialBtn =
   "p-2.5 rounded-xl bg-white/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors";
 
 const Hero = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [text, setText] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    const current = roles[roleIndex];
+    if (!deleting && text === current) {
+      const t = setTimeout(() => setDeleting(true), 2600);
+      return () => clearTimeout(t);
+    }
+    if (deleting && text === "") {
+      const t = setTimeout(() => {
+        setDeleting(false);
+        setRoleIndex((i) => (i + 1) % roles.length);
+      }, 500);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => {
+      setText(current.slice(0, text.length + (deleting ? -1 : 1)));
+    }, deleting ? 140 : 220);
+    return () => clearTimeout(t);
+  }, [text, deleting, roleIndex]);
+
+  const displayText =
+    typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+      ? roles[0]
+      : text;
   return (
     <section className="relative overflow-hidden pt-28 sm:pt-32 md:pt-36 pb-20 border-b border-zinc-200/70 dark:border-zinc-800/70">
       <Spotlight />
@@ -62,8 +94,10 @@ const Hero = () => {
           {/* Terminal-style role */}
           <div className="mt-6 inline-flex items-center gap-3 px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 font-mono text-base sm:text-lg">
             <span className="text-zinc-400 dark:text-zinc-500">$</span>
-            <span className="text-zinc-900 dark:text-zinc-100">Full Stack Developer</span>
-            <span className="w-2.5 h-5 bg-indigo-500 animate-blink motion-reduce:animate-none" />
+            <span className="inline-flex min-w-[18ch] items-center text-zinc-900 dark:text-zinc-100">
+              <span suppressHydrationWarning>{displayText}</span>
+              <span className="ml-0.5 w-2.5 h-5 bg-indigo-500 animate-blink motion-reduce:animate-none" />
+            </span>
           </div>
 
           <p className="mt-5 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
@@ -115,12 +149,20 @@ const Hero = () => {
           </div> */}
 
           {/* Tech marquee */}
-          <div className="mt-6 max-w-xl mx-auto lg:mx-0 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-            <div className="flex w-max gap-3 animate-marquee motion-reduce:animate-none">
-              {[...techs, ...techs].map((t, i) => (
-                <span key={`${t}-${i}`} className={chip}>
-                  {t}
-                </span>
+          <div className="mt-8 overflow-hidden border-t border-zinc-200 pt-4 dark:border-white/10">
+            <div className="animate-scroll flex min-w-max">
+              {[0, 1].map((copy) => (
+                <div key={copy} className="flex min-w-max items-center gap-8 pr-8">
+                  {techs.map((t) => (
+                    <span
+                      key={`${copy}-${t}`}
+                      className="flex items-center gap-8 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-600"
+                    >
+                      <span>{t}</span>
+                      <span className="text-indigo-500/70 dark:text-indigo-300/60">◆</span>
+                    </span>
+                  ))}
+                </div>
               ))}
             </div>
           </div>

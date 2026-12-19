@@ -46,16 +46,6 @@ const projects = [
   },
 ];
 
-const marqueeItems = [
-  "React",
-  "Next.js",
-  "Node.js",
-  "MongoDB",
-  "Express",
-  "Power BI",
-  "Full Stack",
-  "UI Engineering",
-];
 
 const Work = () => {
   return (
@@ -78,10 +68,9 @@ const Work = () => {
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4 lg:flex lg:flex-col">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-300/70 bg-indigo-50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-indigo-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 dark:bg-indigo-300" />
-              Selected Work
-            </div>
+            <span className="inline-block font-mono text-sm text-indigo-600 dark:text-indigo-400">
+              {"// selected_work"}
+            </span>
 
             <h2 className="mt-6 text-5xl font-semibold leading-[0.88] tracking-[-0.07em] sm:text-6xl lg:text-7xl">
               Selected
@@ -173,23 +162,6 @@ const Work = () => {
           </div>
         </div>
 
-        <div className="mt-10 overflow-hidden border-t border-zinc-200 pt-4 dark:border-white/10">
-          <div className="animate-scroll flex min-w-max">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex min-w-max items-center gap-8 pr-8">
-                {marqueeItems.map((item) => (
-                  <span
-                    key={`${copy}-${item}`}
-                    className="flex items-center gap-8 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-600"
-                  >
-                    <span>{item}</span>
-                    <span className="text-indigo-500/70 dark:text-indigo-300/60">◆</span>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
