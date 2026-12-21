@@ -162,9 +162,9 @@ const Contact = () => {
         className="relative isolate min-h-screen overflow-hidden bg-zinc-50 py-20 pt-32 text-zinc-950 dark:bg-zinc-950 dark:text-white"
       >
         <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-white via-indigo-50/50 to-zinc-50 dark:from-zinc-950 dark:via-indigo-950/20 dark:to-black" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,rgba(99,102,241,0.18),transparent_34%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_90%_30%,rgba(129,140,248,0.12),transparent_32%)] dark:bg-[radial-gradient(circle_at_90%_30%,rgba(99,102,241,0.14),transparent_32%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white via-indigo-50/30 to-zinc-50 dark:from-zinc-950 dark:via-indigo-950/10 dark:to-black" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_0%,rgba(99,102,241,0.1),transparent_32%)] dark:bg-[radial-gradient(circle_at_10%_0%,rgba(99,102,241,0.12),transparent_32%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_90%_30%,rgba(129,140,248,0.07),transparent_30%)] dark:bg-[radial-gradient(circle_at_90%_30%,rgba(99,102,241,0.08),transparent_30%)]" />
           <AnimatedGridPattern />
           <span
             className="absolute -bottom-16 left-[-2rem] select-none text-[20vw] font-black leading-none tracking-[-0.08em] text-transparent"
@@ -172,7 +172,7 @@ const Contact = () => {
           >
             CONTACT
           </span>
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/60 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent" />
         </div>
 
         <Spotlight />
@@ -181,10 +181,9 @@ const Contact = () => {
         <div className="relative mx-auto max-w-6xl px-6">
           <div className="mb-12 flex flex-col gap-6 animate-slide-up lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-indigo-300/70 bg-indigo-50 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.28em] text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-indigo-200">
-                <span className="h-1.5 w-1.5 rounded-full bg-indigo-600 dark:bg-indigo-300" />
-                contact_endpoint
-              </div>
+              <p className="font-mono text-sm text-indigo-600 dark:text-indigo-400">
+                {"// contact_endpoint"}
+              </p>
               <h1 className="mt-5 text-4xl font-semibold leading-[0.95] tracking-[-0.06em] sm:text-6xl">
                 Let’s make it <span className="text-indigo-600 dark:text-indigo-400">happen.</span>
               </h1>
@@ -194,7 +193,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 font-mono text-[10px] uppercase tracking-[0.16em] sm:gap-3">
+            <div className="grid grid-cols-2 gap-2 font-mono text-[10px] uppercase tracking-[0.16em] sm:gap-3">
               <div className="rounded-xl border border-zinc-200/80 bg-white/70 px-3 py-3 text-center backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/70">
                 <span className="block text-zinc-400">status</span>
                 <span className="mt-1 block text-indigo-600 dark:text-indigo-400">open</span>
@@ -202,10 +201,6 @@ const Contact = () => {
               <div className="rounded-xl border border-zinc-200/80 bg-white/70 px-3 py-3 text-center backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/70">
                 <span className="block text-zinc-400">reply</span>
                 <span className="mt-1 block text-zinc-900 dark:text-white">24h</span>
-              </div>
-              <div className="rounded-xl border border-zinc-200/80 bg-white/70 px-3 py-3 text-center backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/70">
-                <span className="block text-zinc-400">based in</span>
-                <span className="mt-1 block text-zinc-900 dark:text-white">noida</span>
               </div>
             </div>
           </div>

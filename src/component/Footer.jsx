@@ -155,7 +155,10 @@ function Footer() {
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) setPlayKey((k) => k + 1);
+                if (entry.isIntersecting) {
+                    setPlayKey((k) => k + 1);
+                    observer.disconnect();
+                }
             },
             { threshold: 0.2 }
         );

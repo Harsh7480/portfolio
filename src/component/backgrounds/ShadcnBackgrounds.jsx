@@ -182,7 +182,7 @@ export function Spotlight({ className = "" }) {
   return (
     <svg
       aria-hidden="true"
-      className={`pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[42rem] w-[72rem] opacity-65 dark:opacity-45 ${className}`}
+      className={`pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[42rem] w-[72rem] opacity-35 dark:opacity-25 ${className}`}
       viewBox="0 0 1200 700"
       fill="none"
     >
@@ -193,7 +193,7 @@ export function Spotlight({ className = "" }) {
           rx="420"
           ry="160"
           fill="#6366f1"
-          fillOpacity="0.22"
+          fillOpacity="0.16"
         />
         <ellipse
           cx="720"
@@ -201,7 +201,7 @@ export function Spotlight({ className = "" }) {
           rx="280"
           ry="120"
           fill="#06b6d4"
-          fillOpacity="0.16"
+          fillOpacity="0.1"
         />
       </g>
       <defs>

@@ -5,6 +5,26 @@ import ChromaGrid from "../ui/ChromaGrid";
 
 const projects = [
   {
+    category: "Service Platform",
+    title: "Barci Repairs",
+    description:
+      "A comprehensive repair service management platform streamlining bookings, service management, subscriptions, and communication, built end-to-end from development to deployment.",
+    image: "/images/barci-repairs.png",
+    tech: ["Next.js", "React.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    link: "https://barcirepairs.co.uk/",
+    accent: "#6366f1",
+  },
+  {
+    category: "Marketplace Platform",
+    title: "Piggyback Piggybank",
+    description:
+      "A traveler-to-shipper marketplace connecting travelers and customers for shipment coordination and delivery management, built end-to-end from development to deployment.",
+    image: "/images/piggyback-piggybank.png",
+    tech: ["Next.js", "React.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    link: "https://piggybackpiggybank.com/",
+    accent: "#06b6d4",
+  },
+  {
     category: "AI & Full Stack",
     title: "Gemini Clone",
     description:
@@ -12,7 +32,7 @@ const projects = [
     image: "/images/Gemni.png",
     tech: ["MongoDB", "Express.js", "React.js", "Next.js", "API Integration"],
     link: "/projects",
-    accent: "#6366f1",
+    accent: "#a78bfa",
   },
   {
     category: "MERN Healthcare",
@@ -21,26 +41,6 @@ const projects = [
       "Comprehensive OPD website focusing on appointment scheduling, patient management, and seamless user experience.",
     image: "/images/hospital.png",
     tech: ["React", "MongoDB", "Tailwind CSS", "Node.js", "Express.js"],
-    link: "/projects",
-    accent: "#06b6d4",
-  },
-  {
-    category: "Data Analytics",
-    title: "Power BI Dashboard",
-    description:
-      "Interactive Power BI dashboard visualizing data trends with slicers, KPIs, charts, and custom visuals for real-time insights.",
-    image: "/images/dashboard.png",
-    tech: ["Power BI", "Excel", "DAX", "Power Query"],
-    link: "/projects",
-    accent: "#a78bfa",
-  },
-  {
-    category: "Web Platform",
-    title: "Digital Marketing Website",
-    description:
-      "Responsive digital marketing platform featuring SEO optimization, service showcases, and analytics tracking.",
-    image: "/images/dgm.png",
-    tech: ["HTML5", "CSS3", "JavaScript", "MySQL", "PHP"],
     link: "/projects",
     accent: "#22d3ee",
   },

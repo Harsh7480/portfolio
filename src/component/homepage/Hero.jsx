@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { MapPin, Github, Linkedin, Mail, ArrowUpRight, Terminal } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUpRight, Terminal } from "lucide-react";
 import { AnimatedGridPattern, Spotlight } from "../backgrounds/ShadcnBackgrounds";
 
 // TODO: replace the placeholders with your real numbers / project
@@ -61,22 +61,6 @@ const Hero = () => {
       <div className="relative max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* ───────────── Left Column ───────────── */}
         <div className="lg:col-span-7 text-center lg:text-left animate-slide-left">
-          {/* Status chips */}
-          <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-medium">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              Available for work
-            </span>
-
-            {/* <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs font-mono">
-              <MapPin className="w-3 h-3" />
-              Noida, India
-            </span> */}
-          </div>
-
           {/* Eyebrow + headline */}
           <p className="font-mono text-sm text-indigo-600 dark:text-indigo-400 mb-3">
             &lt;hello_world /&gt; I&apos;m Harsh Jaiswal{" "}
