@@ -171,11 +171,10 @@ function ProjectHero() {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                    activeCategory === category
+                  className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${activeCategory === category
                       ? "bg-indigo-600 text-white shadow-sm dark:bg-indigo-400 dark:text-zinc-950"
                       : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-                  }`}
+                    }`}
                 >
                   {category}
                 </button>

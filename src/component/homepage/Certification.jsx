@@ -97,9 +97,8 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        seen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-      } ${className}`}
+      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${seen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+        } ${className}`}
     >
       {children}
     </div>
@@ -292,9 +291,8 @@ const Certifications = () => {
                 aria-label={`Show certification ${i + 1}: ${cert.title}`}
                 aria-current={currentSlide === i}
                 onClick={() => setCurrentSlide(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  currentSlide === i ? "w-6 bg-indigo-600 dark:bg-indigo-400" : "w-2 bg-zinc-300 dark:bg-zinc-700"
-                }`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${currentSlide === i ? "w-6 bg-indigo-600 dark:bg-indigo-400" : "w-2 bg-zinc-300 dark:bg-zinc-700"
+                  }`}
               />
             ))}
           </div>

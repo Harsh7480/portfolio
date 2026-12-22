@@ -292,8 +292,13 @@ const Contact = () => {
                   </span>
                 </div>
                 <div className="mt-4 grid grid-cols-4 gap-2">
-                  <SocialLink
+                  {/* <SocialLink
                     href="https://github.com/Harsh7480"
+                    label="GitHub"
+                    icon={Github}
+                  /> */}
+                  <SocialLink
+                    href="https://github.com/Harsh162"
                     label="GitHub"
                     icon={Github}
                   />

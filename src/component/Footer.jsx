@@ -206,8 +206,17 @@ function Footer() {
                     </p>
 
                     <div className="flex items-center gap-2">
-                        <a
+                        {/* <a
                             href="https://github.com/Harsh7480"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                            className={iconCls}
+                        >
+                            <Github className="w-4 h-4" />
+                        </a> */}
+                        <a
+                            href="https://github.com/Harsh162"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="GitHub"

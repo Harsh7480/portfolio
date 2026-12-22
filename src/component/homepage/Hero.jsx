@@ -110,7 +110,10 @@ const Hero = () => {
             </Link>
 
             <div className="flex items-center gap-1.5 sm:ml-2">
-              <a href="https://github.com/Harsh7480" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={socialBtn}>
+              {/* <a href="https://github.com/Harsh7480" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={socialBtn}>
+                <Github className="w-4 h-4" />
+              </a> */}
+              <a href="https://github.com/Harsh162" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={socialBtn}>
                 <Github className="w-4 h-4" />
               </a>
               <a href="https://www.linkedin.com/in/harsh-jaiswal-294940202/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={socialBtn}>
